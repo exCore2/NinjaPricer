@@ -30,7 +30,7 @@ public class CustomItem
     public string GemName;
     public readonly ItemRarity Rarity;
     public readonly int Sockets;
-    public readonly List<string> UniqueNameCandidates;
+    public readonly List<string> UniqueNameCandidates = [];
     public ItemTypes ItemType;
     public readonly List<string> EnchantedStats;
     public readonly string CapturedMonsterName;
