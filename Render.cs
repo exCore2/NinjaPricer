@@ -229,6 +229,7 @@ public partial class NinjaPricer
         ProcessHoveredItem();
         VisibleInventoryValue();
         ProcessExchangeCurrencyPicker();
+        ProcessWarSpoilsWindow();
 
         if (StashPanel.IsVisible)
         {

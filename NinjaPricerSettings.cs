@@ -69,6 +69,12 @@ public class LeagueSpecificSettings
     public ToggleNode ShowRitualWindowPrices { get; set; } = new(true);
     public ToggleNode ShowPurchaseWindowPrices { get; set; } = new(true);
 
+    [Menu(null, "Price the rewards in the Conquerors war spoils window and outline the most valuable one, since you can only take one")]
+    public ToggleNode ShowWarSpoilsWindowPrices { get; set; } = new(true);
+
+    [Menu(null, "List the war spoils rewards beside the window, most valuable first")]
+    public ToggleNode ShowWarSpoilsPriceList { get; set; } = new(true);
+
     [Menu(null, "Display chaos equivalent price for items with artifact costs")]
     [JsonProperty("ShowArtifactChaosPricesv2")]
     public ToggleNode ShowArtifactChaosPrices { get; set; } = new(false);
