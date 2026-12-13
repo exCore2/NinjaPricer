@@ -12,19 +12,13 @@ namespace NinjaPricer;
 
 public partial class NinjaPricer
 {
-    //ExileCore2 has no wrapper for the Conquerors war spoils window, so it's found by its text and remembered until it closes
-    private Element _warSpoilsWindow;
     private List<CustomItem> _warSpoilsItems = [];
     private readonly Stopwatch _warSpoilsUpdateTimer = Stopwatch.StartNew();
-
-    //looking for the window walks every open panel, so it runs less often than re-pricing a window already found
-    private readonly Stopwatch _warSpoilsSearchTimer = Stopwatch.StartNew();
-    private const int WarSpoilsSearchPeriodMs = 1000;
-    private const int MaxPanelNodes = 4000;
-
-    //the window's title, the only thing that tells it apart from other panels holding items
-    private const string WarSpoilsWindowTitle = "War Spoils";
     private const int BestPickBorderThickness = 3;
+
+    //IngameUi field pointing at the war spoils ("Take 1 item") window. ExileCore2 doesn't map it; its
+    //WorldMap.ConquerorsSpoilsWindow is a different one, the take-all "Spoils of Battle" window
+    private const int WarSpoilsWindowOffset = 0xCF0;
     private const float PanelGap = 10;
 
     private void ProcessWarSpoilsWindow()
@@ -32,21 +26,20 @@ public partial class NinjaPricer
         var settings = Settings.LeagueSpecificSettings;
         try
         {
-            if (!settings.ShowWarSpoilsWindowPrices && !settings.ShowWarSpoilsPriceList)
+            if (!settings.ShowWarSpoilsWindowPrices && !settings.ShowWarSpoilsPriceList ||
+                GetWarSpoilsWindow() is not { IsVisible: true } window)
             {
-                _warSpoilsWindow = null;
                 _warSpoilsItems = [];
                 return;
             }
 
-            if (_warSpoilsUpdateTimer.ElapsedMilliseconds >= Settings.DataSourceSettings.ItemUpdatePeriodMs)
+            //priced straight away when the window opens, then on the usual update period
+            if (_warSpoilsItems.Count == 0 || _warSpoilsUpdateTimer.ElapsedMilliseconds >= Settings.DataSourceSettings.ItemUpdatePeriodMs)
             {
                 _warSpoilsUpdateTimer.Restart();
-                UpdateWarSpoils();
+                _warSpoilsItems = FormatItems(GetItemTiles(window));
+                GetValue(_warSpoilsItems);
             }
-
-            //checked every frame so nothing lingers for a refresh period after the window closes
-            if (_warSpoilsWindow is not { IsVisible: true } window) return;
 
             var items = _warSpoilsItems.Where(x => x.Element is { Address: not 0, IsVisible: true }).ToList();
             if (items.Count == 0) return;
@@ -86,53 +79,18 @@ public partial class NinjaPricer
         }
     }
 
-    private void UpdateWarSpoils()
-    {
-        if (_warSpoilsWindow is not { IsVisible: true })
-        {
-            _warSpoilsWindow = null;
-            _warSpoilsItems = [];
-            if (_warSpoilsSearchTimer.ElapsedMilliseconds < WarSpoilsSearchPeriodMs) return;
-            _warSpoilsSearchTimer.Restart();
-            _warSpoilsWindow = FindWarSpoilsWindow();
-            if (_warSpoilsWindow == null) return;
-        }
-
-        _warSpoilsItems = FormatItems(GetItemTiles(_warSpoilsWindow));
-        GetValue(_warSpoilsItems);
-    }
-
-    /// <summary>
-    /// The open panel holding reward items that shows the "War Spoils" title
-    /// </summary>
-    private Element FindWarSpoilsWindow()
+    private Element GetWarSpoilsWindow()
     {
         var ui = GameController.IngameState.IngameUi;
-        //panels that are always open and large, and never the spoils window
-        var skip = new HashSet<long>
-        {
-            ui.GameUI?.Address ?? 0, ui.Map?.Address ?? 0, ui.ItemsOnGroundLabelElement?.Address ?? 0,
-            ui.ChatPanel?.Address ?? 0, ui.InventoryPanel?.Address ?? 0, ui.StashElement?.Address ?? 0,
-            ui.GuildStashElement?.Address ?? 0,
-        };
-
-        foreach (var panel in LiveChildren(ui).Where(x => x.IsVisibleLocal && !skip.Contains(x.Address)))
-        {
-            var nodes = VisibleDescendants(panel, MaxPanelNodes).ToList();
-            if (!nodes.Any(IsItemTile)) continue;
-            if (nodes.Any(x => x.TextNoTags is { Length: > 0 } text && text.Contains(WarSpoilsWindowTitle, StringComparison.OrdinalIgnoreCase)))
-            {
-                return panel;
-            }
-        }
-
-        return null;
+        var window = ui.ReadObjectAt<Element>(WarSpoilsWindowOffset);
+        //the window is a direct child of IngameUi; anything else means a game patch moved the field
+        return window is { Address: not 0 } && window.Parent?.Address == ui.Address ? window : null;
     }
 
     private static bool IsItemTile(Element element) => element.Type == ElementType.InventoryItem;
 
-    private static List<NormalInventoryItem> GetItemTiles(Element window) =>
-        VisibleDescendants(window, MaxPanelNodes)
+    private static List<NormalInventoryItem> GetItemTiles(Element container) =>
+        VisibleDescendants(container, 500)
             .Where(IsItemTile)
             .Select(x => x.AsObject<NormalInventoryItem>())
             .Where(x => x.Item is { Address: not 0 })
