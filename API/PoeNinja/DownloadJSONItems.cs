@@ -44,6 +44,7 @@ public class DataDownloader
         ("Abyss", "Abyss", (d, v) => d.Abyss = v),
         ("Expedition", "Expedition", (d, v) => d.Expedition = v),
         ("Verisium", "Verisium", (d, v) => d.Verisium = v),
+        ("Forgemarks", "Forgemarks", (d, v) => d.Forgemarks = v),
         ("LineageSupportGems", "LineageSupportGems", (d, v) => d.LineageSupportGems = v),
         ("SoulCores", "SoulCores", (d, v) => d.SoulCores = v),
         ("Idols", "Idols", (d, v) => d.Idols = v),

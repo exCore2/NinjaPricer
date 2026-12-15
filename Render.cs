@@ -396,6 +396,7 @@ public partial class NinjaPricer
             case ItemTypes.Omen:
             case ItemTypes.Abyss:
             case ItemTypes.Verisium:
+            case ItemTypes.Forgemarks:
             case ItemTypes.Idol:
                 if (priceInDivines >= 0.1)
                 {

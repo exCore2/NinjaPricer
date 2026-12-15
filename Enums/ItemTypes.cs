@@ -25,6 +25,7 @@ public enum ItemTypes
     Expedition,
     Abyss,
     Verisium,
+    Forgemarks,
     Relic,
     Tablet,
     UniqueTablet,
