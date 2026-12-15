@@ -200,6 +200,7 @@ public partial class NinjaPricer
             ItemTypes.Expedition => root.Expedition,
             ItemTypes.Abyss => root.Abyss,
             ItemTypes.Verisium => root.Verisium,
+            ItemTypes.Forgemarks => root.Forgemarks,
             _ => null,
         };
     }

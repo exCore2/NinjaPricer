@@ -17,6 +17,7 @@ public class CollectiveApiData
     public ExchangeOverview Abyss { get; set; }
     public ExchangeOverview Expedition { get; set; }
     public ExchangeOverview Verisium { get; set; }
+    public ExchangeOverview Forgemarks { get; set; }
     public ExchangeOverview LineageSupportGems { get; set; }
     public ExchangeOverview SoulCores { get; set; }
     public ExchangeOverview Idols { get; set; }

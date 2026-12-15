@@ -195,9 +195,23 @@ public class CustomItem
         // This might need tweaking since if this catches anything other than currency.
         if (ClassName == "StackableCurrency" && (
                      BaseName.EndsWith(" Alloy") ||
+                     BaseName.Contains("Verisium") ||
+                     BaseName.EndsWith(" Starlit Ore") ||
+                     BaseName.Contains(" Crest of the ") ||
                      Path.StartsWith("Metadata/Items/Currency/CurrencyVerisium", StringComparison.Ordinal)))
         {
             ItemType = ItemTypes.Verisium;
+        }
+        else if (ClassName == "StackableCurrency" && (
+                     BaseName.StartsWith("Bloodvial of ", StringComparison.Ordinal) ||
+                     BaseName.StartsWith("Bloodstone of ", StringComparison.Ordinal) ||
+                     BaseName is "Crimson Copper" or "Crimson Leather" or "Crimson Silver" or
+                         "Crimson Iron" or "Sanguine Iron" or "Sovereign Iron" or
+                         "Scarlet Hide" or "Incurable Hide" or "Undying Hide" or
+                         "Vermilion Gold" or "Auric Gold" or "Eternal Gold" or
+                         "Raw Bloodstone"))
+        {
+            ItemType = ItemTypes.Forgemarks;
         }
         else if (ClassName == "TowerAugmentation")
         {
@@ -217,13 +231,9 @@ public class CustomItem
         else if (ClassName == "StackableCurrency" && (
                      BaseName.EndsWith("Artifact") ||
                      BaseName.Contains("Coinage") ||
+                     BaseName.EndsWith(" Flux", StringComparison.Ordinal) ||
                      Path.StartsWith("Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel", StringComparison.Ordinal) ||
-                     Path.StartsWith("Metadata/Items/Currency/CurrencyArcaneFlux", StringComparison.Ordinal) ||
-                     Path.StartsWith("Metadata/Items/Currency/Expedition/ExpeditionPinnacleKey", StringComparison.Ordinal)) ||
-                 ClassName == "SoulCore" && (
-                     Path.StartsWith("Metadata/Items/SoulCores/Carved", StringComparison.Ordinal) ||
-                     Path.StartsWith("Metadata/Items/SoulCores/Emergent", StringComparison.Ordinal)) ||
-                 ClassName == "Omen" && Path.StartsWith("Metadata/Items/Expedition/", StringComparison.Ordinal) ||
+                     Path.StartsWith("Metadata/Items/Currency/CurrencyArcaneFlux", StringComparison.Ordinal)) ||
                  ClassName == "Expedition2Logbooks")
         {
             ItemType = ItemTypes.Expedition;
@@ -253,7 +263,8 @@ public class CustomItem
             ClassName != "Incubator" &&
             !BaseName.EndsWith(" Catalyst") &&
             BaseName != "Valdo's Puzzle Box" &&
-            BaseName != "Breach Splinter" ||
+            BaseName != "Breach Splinter" &&
+            BaseName != "Shattered Triskelion" ||
             BaseName == "Vaal Siphoner")
         {
             ItemType = ItemTypes.Currency;
@@ -274,15 +285,23 @@ public class CustomItem
         {
             ItemType = ItemTypes.Essence;
         }
-        else if (ClassName == "SoulCore" && (BaseName.Contains("Rune") || Path.StartsWith("Metadata/Items/SoulCores/Rune", StringComparison.Ordinal)))
+        else if (ClassName == "SoulCore" && (
+                     BaseName.Contains("Rune") ||
+                     Path.StartsWith("Metadata/Items/SoulCores/Rune", StringComparison.Ordinal) ||
+                     Path.StartsWith("Metadata/Items/SoulCores/Emergent", StringComparison.Ordinal) ||
+                     BaseName.StartsWith("Emergent ", StringComparison.Ordinal)))
         {
             ItemType = ItemTypes.Rune;
         }
-        else if (ClassName == "SoulCore" && (BaseName.Contains("Soul Core") || Path.StartsWith("Metadata/Items/SoulCores/Thesis", StringComparison.Ordinal)))
+        else if (ClassName == "SoulCore" && (BaseName.Contains("Soul Core") || Path.StartsWith("Metadata/Items/SoulCores/Thesis", StringComparison.Ordinal)) ||
+                 BaseName == "Raven-Touched Shard")
         {
             ItemType = ItemTypes.Ultimatum;
         }
-        else if (ClassName == "SoulCore" && BaseName.Contains("Idol"))
+        else if (ClassName == "SoulCore" && (
+                     BaseName.Contains("Idol") ||
+                     Path.StartsWith("Metadata/Items/SoulCores/Carved", StringComparison.Ordinal) ||
+                     BaseName.StartsWith("Carved ", StringComparison.Ordinal)))
         {
             ItemType = ItemTypes.Idol;
         }
@@ -297,6 +316,8 @@ public class CustomItem
         else if (ClassName == "MapFragment" ||
                  BaseName.Contains("Timeless ") ||
                  BaseName.StartsWith("Simulacrum") ||
+                 BaseName == "Shattered Triskelion" ||
+                 Path.StartsWith("Metadata/Items/Currency/Expedition/ExpeditionPinnacleKey", StringComparison.Ordinal) ||
                  ClassName == "StackableCurrency" && BaseName.EndsWith("Splinter") ||
                  BaseName.StartsWith("Crescent Splinter") ||
                  ClassName == "VaultKey" ||
