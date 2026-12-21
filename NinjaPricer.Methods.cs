@@ -276,6 +276,7 @@ public partial class NinjaPricer
                     {
                         var matches = stashData.Lines
                             .Where(x => x.Name == item.UniqueName || item.UniqueNameCandidates.Contains(x.Name))
+                            .Where(x => item.IsIdentified || !x.BaseType.StartsWith("Runeforged ") && !x.BaseType.StartsWith("Runemastered "))
                             .ToList();
 
                         if (matches.Count == 1)
